@@ -215,32 +215,18 @@ article .projectSynopsis p + p { margin-top: 1em }
 #earlier .drawingLang button:hover{color:var(--black)}
 #earlier #drawingTheme{margin:.9rem 0 .4rem}
 
-/* Robotic printing on flat and curved surfaces */
+/* Two 3:4 views and one 16:9 view share a common height. */
 #epriderra .printStudies {
-  --film-gap: clamp(6px, .85vw, 14px);
+  scroll-margin-top: clamp(4.5rem, 8vw, 7rem);
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: var(--film-gap);
+  grid-template-columns: 27fr 27fr 64fr;
+  gap: clamp(6px, .85vw, 14px);
   margin-block: clamp(2rem, 4vw, 4rem);
 }
-#epriderra .printStudies figure {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  margin: 0;
-}
-#epriderra .printStudies :is(.flatRun,.curveRun) {
-  display: grid;
-  gap: var(--film-gap);
-}
-#epriderra .flatRun {
-  flex: 1;
-  grid-template-columns: 3fr 4fr;
-}
-#epriderra .curveRun .fqClip { aspect-ratio: 16/9 }
-#epriderra .printStudies .fqClip { background: #eef0f1 }
+#epriderra .printStudies figure { min-width: 0; margin: 0 }
+#epriderra .printStudies .fqClip { aspect-ratio: 3/4; background: #eef0f1 }
+#epriderra .printStudies figure:last-child .fqClip { aspect-ratio: 16/9 }
 @media (max-width: 700px) {
-  #epriderra .printStudies { grid-template-columns: 1fr; row-gap: 1.6rem }
-  #epriderra .flatRun { flex: none }
-  #epriderra .flatRun .fqClip:first-child { aspect-ratio: 544/960 }
+  #epriderra .printStudies { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 1.4rem }
+  #epriderra .printStudies figure:last-child { grid-column: 1 / -1 }
 }
