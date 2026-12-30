@@ -395,4 +395,3 @@ body:not(.inProject) main { width: 100%; max-width: none; margin: 0 }
 @media(max-width:760px){
  #works .specimen[data-number="6"] {left:30%;top:11.5%}
 }
-#front #film.armLayout {object-fit:contain;background:#fff}
