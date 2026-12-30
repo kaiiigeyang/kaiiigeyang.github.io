@@ -1,0 +1,398 @@
+/* The mast is the only shared element between the continuous index and the project pages. */
+:root {
+  --edge: clamp(15px, 1.1vw, 32px);
+  --navSize: clamp(16px, 1.15vw, 23px);
+  --mastHeight: calc(var(--edge) * 2 + var(--navSize) * 5.2);
+}
+body { background: white }
+body header#mast {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  margin: 0;
+  width: 100% !important;
+  height: var(--mastHeight);
+  padding: var(--edge);
+  color: white;
+  mix-blend-mode: difference;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  pointer-events: none;
+}
+#mast nav {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  width: auto;
+  gap: 0;
+  border: 0;
+  color: inherit;
+  font: 400 var(--navSize)/1.3 var(--sans);
+  letter-spacing: -.025em;
+  margin-top: -.14em;
+}
+#mast a { display: block; pointer-events: auto; padding: 0; color: inherit; font-weight: 400 }
+#mast nav a:is([aria-current],:hover) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em }
+#identity { width: clamp(201px, 23.25vw, 480px) }
+.lettering { display: block; width: 100%; height: auto }
+#identity .lettering { stroke-width: 2.7 }
+#mast a:focus-visible, #front :focus-visible { outline: 1px solid; outline-offset: 4px }
+body.inProject header#mast { background: white; color: #111; mix-blend-mode: normal; pointer-events: auto }
+body.inProject::before { content: ''; display: block; height: var(--mastHeight) }
+html:has(body.inProject) { scroll-padding-top: var(--mastHeight) }
+@media (min-height: 501px) {
+  body.inProject #shrink-shoes .ssPlacement { top: var(--mastHeight) }
+}
+
+body:not(.inProject) main { width: 100%; max-width: none; margin: 0 }
+#front {
+  --indexType: clamp(15px, 1.1vw, 21px);
+  --smallType: clamp(13px, .92vw, 18px);
+  color: #111;
+  line-height: 1.4;
+  font-size: var(--indexType);
+  letter-spacing: -.018em;
+}
+#front :is(h2,h3,h4,p) { margin: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; max-width: none }
+#front :is(a,button,summary):hover { color: inherit }
+.readerOnly { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+#front > section { position: relative; margin: 0; width: 100%; overflow: hidden }
+#home, #works { height: 100vh; height: 100svh; isolation: isolate }
+#home { background: #ecebe8 }
+#front #film, #filmStill, .plateStack, .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.plateStack { background: white }
+.filmTitles,.down,#toggleFilm,.workTitle,.touchOpen,.dismissPlate {
+  position: absolute;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+#front :is(.filmName,.down,#toggleFilm,.touchOpen,.dismissPlate):hover { color: white }
+.filmTitles, .workTitle { left: var(--edge); bottom: max(65px, 6svh) }
+.filmName { display: block; width: fit-content }
+.filmName .lettering, .workTitle .lettering {
+  width: auto;
+  height: min(19svh, 13vw, 78vw / var(--ratio));
+  stroke-width: 2;
+}
+#front :is(.down, #toggleFilm, .dismissPlate) { display: grid; place-items: center; height: 46px }
+#front :is(.down,#toggleFilm,.dismissPlate) svg { fill: none; stroke: currentColor; stroke-width: 1.55; width: 23px }
+#front .down { bottom: max(6px, 1.15svh); left: 50%; transform: translateX(-50%); width: clamp(74px, 6vw, 108px) }
+#front #home .down svg { width: 100%; transition: transform .35s }
+#front .down:hover svg { transform: translateY(5px) }
+#toggleFilm, .dismissPlate { bottom: max(6px, 1.15svh); right: calc(var(--edge) - 8px); width: 44px }
+#toggleFilm:not(.stopped) path:last-child, #toggleFilm.stopped path:first-child { display: none }
+
+/* The plate, axes and figures share one coordinate system. The ink blends with each plate. */
+#works { background: white; min-height: 580px; --reveal: 0 }
+.inkFilter { position: absolute }
+.plate { opacity: 0; transition: opacity .48s ease }
+.plate.shown { opacity: 1 }
+.plate:nth-child(3) { object-position: 50% 68% }
+#works .landscapeIntro, .guides, .specimen, .mapPoint {
+  opacity: var(--reveal);
+  transition: opacity .36s ease;
+}
+.landscapeIntro { position: absolute; top: max(16svh, calc(var(--mastHeight) + 1rem)); left: 5.2% }
+#works .landscapeIntro h2 { color: #656565; font-size: var(--smallType); margin-bottom: .75em }
+#works .landscapeIntro p { max-width: 15em; font-size: clamp(19px, 1.72vw, 40px); letter-spacing: -.035em; line-height: 1.15; text-wrap: balance }
+.atlas { position: absolute; inset: max(13%, var(--mastHeight)) 5.2% 7%; font-size: var(--smallType) }
+.guides { position: absolute; inset: 0; color: #666; pointer-events: none }
+.guides > span { position: absolute; background: white; white-space: nowrap }
+.axisTop,.axisBase { left: 50%; transform: translateX(-50%) }
+.axisBase { bottom: 0 }
+.axisLeft,.axisRight { top: calc(50% + .7em) }
+.axisRight { right: 0 }
+.meridian,.parallel { position: absolute; background: #aaa }
+.meridian { top: 2.2em; bottom: 2.2em; left: 50%; width: 1px }
+.parallel { top: 50%; left: 0; width: 100%; height: 1px }
+.meridian::before,.meridian::after,.parallel::before,.parallel::after {
+  content: ''; position: absolute; width: 6px; height: 6px;
+  border: solid #808080; border-width: 1px 1px 0 0;
+}
+.meridian::before { left: -3px; top: 0; transform: rotate(-45deg) }
+.meridian::after { left: -3px; bottom: 0; transform: rotate(135deg) }
+.parallel::before { top: -3px; left: 0; transform: rotate(-135deg) }
+.parallel::after { top: -3px; right: 0; transform: rotate(45deg) }
+/* The circle marks the coordinate. Only its hit area is enlarged. */
+.mapPoint {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #171818;
+}
+.mapPoint::before {
+  content: '';
+  width: clamp(7px,.5vw,10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dot,#bcbcbc);
+  transition: background .18s, transform .18s;
+}
+.mapPoint[href="#collablens"] { left: 12%; top: 32% }
+.mapPoint[href="#nexa"] { left: 8%; top: 60% }
+.mapPoint[href="#optilens"] { left: 34%; top: 63% }
+.mapPoint span {
+  position: absolute;
+  top: calc(50% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .4rem .5rem;
+  text-align: center;
+  width: max-content;
+  font-size: max(14px,1em);
+  line-height: 1.25;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.mapPoint:is(:focus-visible,.revealed) { z-index: 1 }
+.mapPoint:is(:focus-visible,.revealed)::before { background: currentColor; transform: scale(1.2) }
+.mapPoint:is(:focus-visible,.revealed) span { opacity: 1 }
+.mapPoint.tapped span { pointer-events: auto }
+@media (max-width: 1000px) {
+  .mapPoint[href="#collablens"] { left: 9%; top: 34% }
+}
+@media (max-width: 760px) {
+  .mapPoint[href="#collablens"] { left: 11%; top: 39% }
+  .mapPoint[href="#nexa"] { left: 10%; top: 60% }
+  .mapPoint[href="#optilens"] { left: 37%; top: 61% }
+  .mapPoint[href="#optilens"] span { padding: .2rem .25rem }
+}
+#works .specimen {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transform: translate(-50%,-50%);
+  color: white;
+  mix-blend-mode: difference;
+  padding: .5em;
+  gap: .4em;
+  min-width: 58px;
+  line-height: 1.15;
+  text-align: center;
+}
+.specimenInk { position: relative; display: block; width: clamp(72px,min(8.5vw,12svh),140px); height: clamp(56px,min(7.5vw,10svh),125px) }
+.specimenInk img { width: 100%; height: 100%; object-fit: contain }
+.specimenLabel { display: block; text-wrap: balance; max-width: 12em; transition: opacity .3s }
+.ordinal {
+  position: absolute; top: 50%; right: 100%;
+  transform: translateY(calc(-100% + 2px)); min-width: 1rem;
+  font: 400 .86em/1 var(--serif); transition: opacity .2s;
+}
+.ordinal::after { display: block; content: ''; width: 5px; height: 5px; border-radius: 50%; background: white; margin: 5px auto 0 }
+#works.previewing .ordinal { opacity: 0 }
+.specimen[data-number="0"] img { clip-path: polygon(0 0,100% 0,100% 72%,90% 72%,90% 100%,0 100%) }
+.specimen[data-number="5"] .ordinal { right: 84% }
+.specimen[data-number="0"] { left: 62%; top: 68% }
+.specimen[data-number="1"] { left: 43%; top: 32% }
+.specimen[data-number="2"] { left: 62%; top: 15% }
+.specimen[data-number="3"] { left: 77%; top: 32% }
+.specimen[data-number="4"] { left: 19%; top: 76% }
+.specimen[data-number="5"] { left: 27%; top: 36% }
+#works.previewing :is(.landscapeIntro,.guides,.mapPoint,.specimen:not(.chosen)), #works.previewing .specimenLabel {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: .2s;
+}
+.workTitle { pointer-events: none; bottom: var(--edge); opacity: 0; transition: opacity .25s }
+.workTitle .lettering { height: min(10svh, 8vw, 61vw / var(--ratio)) }
+#works.previewing .workTitle { opacity: 1; transition-delay: .12s }
+.touchOpen { bottom: 10px; left: var(--edge); padding: 12px 0; text-decoration: underline; text-underline-offset: .23em }
+#works:has(.touchOpen:not([hidden])) .workTitle { bottom: 68px }
+
+/* The two reading sections share the date and text columns. */
+.indexPage {
+  --muted: #656565;
+  --hairline: #d6d6d6;
+  --spacer: clamp(4.5rem, 9vw, 12rem);
+  --paper: #fff;
+  --date: 21%;
+  --rail: 28%;
+  padding: max(calc(var(--mastHeight) + 2rem), 18svh) 0 var(--spacer);
+  background: white;
+}
+#archive { --paper: #111; background: #111; color: #fafafa; --muted: #bcbcbc; --hairline: #424242 }
+#front .indexName { margin-left: var(--edge); margin-bottom: clamp(64px, 7vw, 140px); width: fit-content }
+.indexName svg { width: auto; height: min(13vw, 16svh); stroke-width: 1.85 }
+.indexBody { width: min(78%, 1440px); margin: 0 auto }
+#front .indexBody h3 { font-size: clamp(21px, 1.75vw, 36px); line-height: 1.13; letter-spacing: -.032em }
+#archive h3 { margin-bottom: 1.25em }
+#front .indexBody :is(a:hover, p a, .cvDownload) { color: inherit; text-decoration: underline; text-underline-offset: .21em; text-decoration-thickness: 1px }
+.paper, .cvGroup { border-top: 1px solid var(--hairline) }
+#archive .paper summary {
+  display: grid;
+  grid-template-columns: 10% var(--date) 1fr 6%;
+  align-items: baseline;
+  list-style: none;
+  padding: 1.28em 0;
+  font: inherit;
+  line-height: 1.35;
+  color: inherit;
+}
+.paper summary::-webkit-details-marker { display: none }
+.paper summary::after {
+  content: ''; justify-self: end; align-self: center;
+  width: 17px; height: 17px;
+  background: linear-gradient(currentColor,currentColor) center/100% 1px no-repeat, linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
+  transition: transform .22s;
+}
+.paper[open] summary::after { transform: rotate(45deg) }
+.paper summary span:nth-child(-n+2) { color: var(--muted); font-size: var(--smallType); padding-right: .6em }
+.paper summary span:nth-child(3) { font-size: 1.11em; transition: opacity .25s }
+.paper summary:hover span:nth-child(3) { opacity: .72 }
+.paper > div { margin: -.35em 6% 2.1em calc(10% + var(--date)); color: var(--muted); line-height: 1.55; font-size: .94em; overflow-wrap: anywhere }
+#archive .paper p + p { margin-top: .55em }
+.paper :is(strong,a) { color: white; font-weight: 400 }
+.paper a { display: inline-block; margin: 1.15em 1.7em 0 0 }
+.biography,.cvGroup { display: grid; grid-template-columns: var(--rail) 1fr; align-items: start }
+#about .contact h3 { margin-bottom: .7em }
+.contact a { display: block; width: fit-content; line-height: 1.65 }
+.cvDownload { margin-top: 1.65em }
+#about .researchNote p { font-size: clamp(23px, 2.3vw, 44px); line-height: 1.2; letter-spacing: -.033em; text-wrap: pretty; margin-bottom: .85em }
+.researchNote a { display: inline-block; margin-right: 1.5em; line-height: 1.8 }
+.cvGroup { padding-top: 1.25em; margin-top: var(--spacer) }
+#about .cvGroup h3 { padding-right: 1em; text-wrap: balance }
+.entry { display: grid; grid-template-columns: 27% auto; align-items: baseline }
+.entry + .entry { border-top: 1px solid var(--hairline); margin-top: 1.4em; padding-top: 1.4em }
+.entry > span,.entry > div > span { font-size: var(--smallType); color: var(--muted) }
+.entry > span { padding-right: .75em }
+.entry > div > span { display: block; margin-top: .28em }
+#about .entry h4 { font-size: 1.12em; line-height: 1.3; text-wrap: pretty }
+#about .entry p { margin-top: .9em; font-size: .96em; color: #505050; line-height: 1.56; letter-spacing: -.007em }
+.endLinks { display: flex; justify-content: space-between; border-top: 1px solid var(--hairline); margin-top: var(--spacer); padding-top: 1.25em }
+#front #about { padding-bottom: 2.4em }
+
+@media (max-width: 1000px) {
+  .indexBody { width: 84% }
+  .indexPage { --rail: 30% }
+  .entry { grid-template-columns: 33% auto }
+  #works .landscapeIntro p { max-width: 13em }
+  .specimen[data-number="1"] { left: 41% }
+  .specimen[data-number="5"] { left: 22% }
+  .specimen[data-number="3"] { left: 80% }
+  .specimenLabel { max-width: 9.6em }
+}
+@media (max-width: 760px) {
+  :root { --edge: 15px; --navSize: 15px }
+  #identity { width: clamp(152px, 46vw, 225px) }
+  #identity .lettering { stroke-width: 3.5 }
+  .filmName .lettering,.workTitle .lettering { height: min(18vw, 91vw / var(--ratio)); stroke-width: 2.7 }
+  .filmTitles { bottom: max(74px, 9svh) }
+  .workTitle { bottom: var(--edge) }
+  #front .down { width: 60px }
+  .indexPage { --date: 27%; padding-top: calc(var(--mastHeight) + 2.2rem) }
+  .indexBody { width: calc(100% - 3rem) }
+  .indexName svg { height: 15vw; stroke-width: 2.5 }
+  #archive .paper summary { grid-template-columns: 19% 1fr 26px; row-gap: .45em }
+  .paper summary span:nth-child(3) { grid-row: 2; grid-column: 1 / 3 }
+  .paper summary::after { grid-column: 3; grid-row: 1 / 3; align-self: start; width: 14px; height: 14px }
+  .paper > div { margin: -.3em 1em 1.7em 0 }
+  .biography, .cvGroup { grid-template-columns: 1fr; row-gap: 2em }
+  .entry { grid-template-columns: 30% auto }
+  .cvDownload { margin-top: .65em }
+  .cvGroup { padding-top: 1em }
+  .entry > span { text-wrap: balance }
+  .entry + .entry { padding-top: 1.2em; margin-top: 1.2em }
+  #works .landscapeIntro { top: calc(var(--mastHeight) + .25rem); left: 6% }
+  #works .landscapeIntro h2 { margin-bottom: .4em }
+  #works .landscapeIntro p { max-width: 15em }
+  .atlas { inset: calc(var(--mastHeight) + 6.75rem) 5% 6%; font-size: 12px }
+  .specimenInk { width: clamp(47px, 13vw, 80px); height: clamp(39px, min(12vw, 7svh), 70px) }
+  .specimen[data-number="1"] { left: 35%; top: 32% }
+  .specimen[data-number="2"] { left: 65%; top: 16% }
+  .specimen[data-number="3"] { left: 83%; top: 37% }
+  .specimen[data-number="5"] { left: 12%; top: 19% }
+  .specimen[data-number="0"] { left: 69%; top: 68% }
+  .specimen[data-number="4"] { left: 22%; top: 78% }
+  .specimenLabel { max-width: 21vw }
+  .specimen[data-number="3"] .specimenLabel { max-width: 30vw }
+  .plate:nth-child(3) { object-position: 50% 50% }
+}
+@media (max-width: 500px) {
+  .indexBody { width: calc(100% - 2.5rem) }
+  .entry { grid-template-columns: 1fr; gap: .35em }
+  .indexName svg { height: 16vw }
+  .specimenLabel { display: block; max-width: 29vw }
+  .ordinal { min-width: 10px; font-size: 10px }
+  .ordinal::after { width: 3px; height: 3px }
+  .atlas { font-size: clamp(11px, 3.05vw, 12px) }
+  .specimen[data-number="3"] .specimenLabel { max-width: 31vw }
+  .specimen[data-number="3"] { top: 35% }
+  .specimen[data-number="5"] .specimenLabel { max-width: 20vw }
+}
+@media (max-height: 650px) {
+  #works { min-height: 555px }
+  #works .landscapeIntro { top: max(17%, 95px) }
+  #works .landscapeIntro p { font-size: 18px }
+  .specimenInk { height: 43px; width: min(14vw,69px) }
+  .atlas { bottom: 4% }
+  .filmTitles { bottom: 51px }
+  #front .down, #toggleFilm { bottom: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #front *, #front *::after { transition: none !important; animation: none !important }
+}
+
+
+#front .indexPage { overflow: clip }
+.indexPage::before {
+  content: '';
+  display: block;
+  position: sticky;
+  top: 0;
+  height: calc(var(--mastHeight) + 1rem);
+  margin-top: calc(-1 * var(--mastHeight) - 1rem);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(var(--paper) 0 76%, transparent);
+}
+.indexPage :is(summary,a) { scroll-margin-top: calc(var(--mastHeight) + 1em) }
+@media (max-aspect-ratio: 5/4) {
+  .plate:is([data-key="printio"],[data-key="shrink-shoes"],[data-key="epriderra"]) {
+    object-fit: contain;
+    background: white;
+  }
+  .plate[data-key="printio"] { background: #f1f5fa }
+  .plate[data-key="shrink-shoes"] { background: #f8f9fa }
+
+}
+@media (max-height: 500px) {
+  :root { --mastHeight: 60px; --navSize: 14px }
+  #mast nav { flex-direction: row; gap: 1em }
+  #identity { width: min(35vw, 170px) }
+  #works .landscapeIntro { top: 12% }
+  .atlas { top: 24% }
+}
+
+#front > section[tabindex]:focus { outline: none }
+@media (max-width: 500px) and (max-height: 650px) {
+  .atlas { top: 177px }
+  .specimen[data-number="2"] { top: 17% }
+  .specimen[data-number="3"] { top: 34% }
+}
+
+#front #home :is(#film,#filmStill) { object-position: 50% 50% }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+  #front #home[data-shot="1"] :is(#film,#filmStill) { object-position: 43% 50% }
+  #front #home[data-shot="2"] :is(#film,#filmStill) { object-position: 57% 50% }
+}
+#home[data-shot="0"] .filmName .lettering { stroke-width: 2.25 }
+@media (max-width:760px) {
+  #home[data-shot="0"] .filmName .lettering { stroke-width: 2.85 }
+}
+
+#works .specimen[data-number="6"] {
+  left: 37%; top: 11%; width: 44px; height: 44px; min-width: 0;
+  padding: 0; justify-content: center;
+}
+#works .specimen[data-number="6"] .ordinal {right:50%; transform:translate(50%,calc(-100% + 2.5px))}
+#works .specimen[data-number="6"] .ordinal::after {width:6px;height:6px}
+@media(max-width:760px){
+ #works .specimen[data-number="6"] {left:30%;top:11.5%}
+}
+#front #film.armLayout {object-fit:contain;background:#fff}

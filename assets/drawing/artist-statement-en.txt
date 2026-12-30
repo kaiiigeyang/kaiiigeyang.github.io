@@ -1,0 +1,210 @@
+Natural Language Processing
+
+Kaige Yang, 2023
+
+Pencil on paper, 60 × 90 cm
+
+The drawing consists of 5,400 squares in different shades of gray. Each measures one square centimeter. I drew them row by row, sixty to a row, for ninety rows.
+
+I stepped out of the central role of the artist and asked an artificial intelligence, ChatGPT, to direct the work. A grid of 90 × 60 pixels became the canvas for this experiment. Each square carried a number indicating the depth of its tone. With the numbers 0 through 31, ChatGPT gave form to its thoughts on what it means for AI to exist. It sent me sequences of numbers to carry out by hand.
+
+I used one of the most elementary techniques of pencil drawing, building up tone with pencil strokes. I translated the numbers into thirty-two shades of gray, filling all 5,400 squares. What emerged was a purely visual image, a drawing. I checked each shade against a printed gray scale as I worked. I had no way of seeing the whole image in advance. It took shape one square at a time.
+
+By turning myself into a technical object, I wanted to explore the uncertain boundaries between human beings, AI and technical objects. The work also responds to a question we cannot avoid in the age of AI, the boundary between AI and human creators.
+
+When I learned that the theme of our foundation drawing course was “Technical Existence,” I thought of involving AI, then so popular in 2023, in the making of the work. I used ChatGPT Plus with GPT-4, then OpenAI’s most advanced model. Without a plug-in it couldn’t draw a picture for me. It wanted to use numbers.
+
+The assignment also tested our ability to model form with a pencil. I thought I could take drawing back to black, white and the grays in between. I would have to lay down a tone 5,400 times. There was a kind of automation in that repetition. As I worked the pencil back and forth, I became the machine. ChatGPT and I kept trading places, each taking a turn at directing the work and at being the instrument.
+
+The AI decided on the numbers. I carried them out in graphite. As I gradually became a technical object, I could use my own body to find the limits of mechanical labor. Converting a number into a tone, I had no idea what the work meant. I could feel the labor itself, the sheer business of making.
+
+Following a set of rules meant handing control to something I would ordinarily have treated as a tool. It also gave me a sense of alienation. I had become a replaceable part of a production process, interchangeable with an algorithm or a machine. Even if the drawing had aesthetic value, who or what had produced it? Was it the sophistication of the algorithm, or the skill and interpretation of the hand carrying out its instructions?
+
+Before I could begin, I had to make room for ChatGPT to arrive at its own ideas without my interference. Over and over I told it that I was giving up the roles of creator, interpreter and decision maker. At every step I had to catch myself slipping back into the habit of directing it. Becoming a technical object took more vigilance than anything else I did in those two weeks.
+
+If I gave it a command, our exchange ran in a straight line from instruction to execution. It had little sense of what I was trying to do and tended to simplify the task. When I asked questions, I could get it to reason through a choice and explain how it arrived there. I could begin to follow the logic of the drawing in human terms.
+
+I went back over every obscure turn of the conversation, the way you sweep dust out of the corners of a room. It took that kind of exchange for us to sit down as equals and for me to let go of the work.
+
+Five early sequences
+
+0 0 0 0 0 1 2 3 4 5 31 17 8 22 11 7 16 20 25 9 30 12 3 19 28 5 1 23 10 27 15 21 8 4 18 6 2 24 13 29 14 26 12 31 10 9 17 21 7 30
+0 1 2 3 4 5 6 7 8 9 9 8 7 6 5 4 3 2 1 0 0 1 2 3 4 5 6 7 8 9 9 8 7 6 5 4 3 2 1 0 0 1 2 3 4 5 6 7 8 9 9 8 7 6 5 4
+31 31 31 31 31 31 31 0 0 0 0 0 0 0 31 31 31 31 31 31 31 31 0 0 0 0 0 0 0 31 31 31 31 31 31 31 0 0 0 0 0 0 0 31 31 31 31 31 31 31
+0 1 0 1 0 1 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 1 0 1 0 1 0 1 0 1 1 0 1 0 1 0 1 0 1 0 0 1 0 1 0 1 0 1 0 1 1 0 1 0 1 0 1 0
+0 0 1 2 3 4 5 6 31 17 8 22 31 7 16 20 25 9 6 5 4 3 2 1 0 0 1 0 31 16 7 31 18 6 2 24 13 1 0 14 31 12 0 10 9 17 21 7 30
+
+I began to see a relationship between the numbers in each line and the thought behind it. In the first sequence, a regular progression gave way to randomness as it moved from simplicity toward complexity. In the second, a pattern changed gradually and returned to its starting point, an image of learning and evolution. An abrupt break in the third suggested a mutation. The fourth looped back on itself, a recursive pattern of self-improvement. The fifth combined elements of the other four.
+
+These were the first examples ChatGPT sent once I had given it the final say over the structure of the image. They established the rules of composition. A sequence could give each row a subject and a meaning. A whole feast of signifiers and signifieds connected arrangements of numbers to questions about being human.
+
+ChatGPT tried out a few basic moves. The numbers could climb, jump, return to the beginning or repeat. Faced with a question as vast as technical existence, it chose abstract numerical relationships.
+
+Early on, friends tried to imagine what the pixels might add up to. A face in despair? A tree shedding its leaves? We instinctively expected a recognizable image, a story. In the distance between their guesses and the sequences, I caught a glimpse of the remarkable marriage of mathematics and statistics beneath the surface of natural language.
+
+Row themes
+
+01  Decision-making and logic
+02  Self-learning and adaptation
+03  Social interaction and cooperation
+04  Data processing and analysis
+05  Natural language processing
+06  Pattern recognition and prediction
+07  Moral and ethical decisions
+08  Creativity and innovation
+09  Energy efficiency
+10  Hardware dependence
+11  Software scalability
+12  Combining the artificial and the natural
+13  Multimodal interaction
+14  Error tolerance and correction
+15  Regulation and compliance
+16  Globalization and localization
+17  Social acceptance
+18  Transparency and explainability
+19  Data privacy and security
+20  Continuous learning and improvement
+21  AI ethics and philosophy
+22  Model interpretability and auditing
+23  Sustainability and environmental impact
+24  Diversity and inclusion
+25  Distributed computing and edge AI
+26  Autonomy and self-directed learning
+27  Cooperation and competition
+28  Social influence and dissemination
+29  Intellectual property and innovation
+30  Global policies and standards
+31  Content generation and creativity
+32  Natural language understanding and generation
+33  Complex systems and integration
+34  Open source and community
+35  Business models and profitability
+36  Data privacy and security
+37  Algorithmic bias and discrimination
+38  Human–computer interaction and interfaces
+39  Perception and cognition
+40  Adaptability and evolution
+41  The artificial and the natural
+42  Technology and ethics
+43  Resource allocation
+44  Sustainable development
+45  Society and psychology
+46  Transparency and explainability
+47  The individual and the group
+48  Limitations and potential
+49  Privacy and the public interest
+50  AI and the self
+51  Language and communication
+52  Power and influence
+53  Time and history
+54  Cognition and emotion
+55  Culture and identity
+56  Freedom and security
+57  Control and loss of control
+58  Utopia and dystopia
+59  The possible and the impossible
+60  Reality and ideals
+61  The accumulation and forgetting of knowledge
+62  The moral responsibility of AI
+63  Interaction with the environment
+64  Perception and cognition
+65  The flow and continuity of consciousness
+66  Decisions and choices
+67  Dreams and virtual reality
+68  The relativity of time
+69  The hierarchy of perception
+70  Unconscious influences
+71  Gradually increasing complexity
+72  The beginning of a cycle
+73  Peak complexity
+74  The cycle continues
+75  Fine adjustments to complexity
+76  The end of a cycle
+77  Small changes
+78  Complexity and simplicity intertwined
+79  Another cycle
+80  Slight variations
+81  A smooth transition
+82  Another cycle
+83  Simple complexity
+84  Further adjustments
+85  The end of the cycle
+86  The final stage of complexity
+87  The return of the cycle
+88  The reappearance of simplicity
+89  A cycle of cycles
+90  The end of AI’s existence
+
+ChatGPT offered a framework, a starting point. It reserved the final act of interpretation for the viewer, whom it called “the observer.”
+
+“Since the decision is mine, I’ll use thirty-two different colors, or numbers, to give the work more layers and allow a closer look at what it means for AI to exist. Each color can stand for a different variable or concept. I’ve chosen to place them side by side so we can consider the question from several angles and at several levels. I hope that will open up a wider discussion.
+
+“Each of the ninety rows can stand on its own. Giving each row a subject makes it easier for observers to read and analyze the work, and to spend time with each idea independently. Several rows on one subject might allow for greater detail and depth, but they could also complicate the reading. A single row per subject lets us explore more aspects of AI’s existence in a limited space.”
+
+In our conversations, ChatGPT walked me through rows four to eight. In the fourth, numbers rise and fall in steps of five as AI gets better or worse at processing data. The fifth alternates between 0 through 4 and 31 down to 27, balancing elementary and advanced skills in natural language processing.
+
+In the sixth, the numbers fall and rise in steps of three, tracing changes in the ability to recognize patterns and make predictions. The seventh uses 0, 31, 15 and 16 for the extremes and compromises of ethical decisions. In the eighth, the sequence runs from 0 to 31 and back again. Invention requires a constant shift in points of view and methods.
+
+The sheer number of subjects gave me a sense of how ChatGPT thought. It wanted to cover as much ground as possible. In remarkably little time it had proposed ninety subjects, matched each to a sequence and found a coherent explanation for each choice. A person would struggle to do that so quickly.
+
+Most of the subjects came in pairs. Around the twentieth row, the gentle gradients and small steps up and down began to disappear. In their place were combinations of black (31), white (0) and two neighboring grays (15 and 16). The change reflected the way ChatGPT had placed the themes side by side.
+
+“AI’s existence has many dimensions, including ethics, law, society, technology and commerce. I tried to cover enough related subjects to give a broad view. I didn’t arrange them in any fixed order of priority. I did consider how to establish a balance and a rhythm, both visually and thematically, so that observers could approach the work from different angles.
+
+“The pattern brings out similarities and connections while leaving room for subtle differences. Think of 15, 16, 31 and 0 as signs for different qualities. Their arrangement changes from row to row. I want to show how different aspects of AI affect one another and become intertwined. I consider the relationships between rows and the distribution of tones across the whole image.”
+
+The smaller palette from row twenty-one onward seemed like a decision to mark a new stage in the work. The subjects on either side of the break had much in common, but the shift invited a second look in both directions. For a moment I wondered whether those four numbers were another instance of the shortcut I had noticed in our early conversations.
+
+Then I realized that ChatGPT had found the question it most wanted to pursue, the relationship between uncertainty and certainty. I was lucky enough to have a record of that search in rows twenty through forty.
+
+For ChatGPT, uncertainty had to do with its future, the ethical questions it faced and its encounters with people. Certainty had to do with regularity, logic and predictability. Black and white marked the two extremes. Their recurrence drew attention to the relationship between opposites and the gray area between them. The two middle values suggested how much variety that narrow interval could hold.
+
+With just 31, 0, 15 and 16 for most of the drawing, the composition could draw connections and make contrasts between those extremes. In the example of technology and ethics, the two grays might stand for the difficulty of deciding whether technological advances and moral considerations are simply good or bad. The choice between 15 and 16 might be a matter of how an idea looks on paper. A 31 might suggest how uncertain the relationship between the two remains.
+
+There was no absolute rule for assigning meaning to a number. A 6, a 7 or an 11 could have had value, too. Repeated use of these particular four gave certain ideas more weight.
+
+Near the end, ChatGPT described once more the picture it had in mind.
+
+“I imagine the patterns and changes in the numbers creating a moving, fluid image, something like the DNA sequence of an organism or a diagram of data in motion.
+
+“I want the layers to be distinct. The numbers for certainty and uncertainty, 0 and 31, give us black and white, yes and no. Like two poles, they anchor the image.
+
+“There should be sudden jumps. The alternation of 15 and 16, as in the row about technological progress and moral considerations, suggests the changing challenges AI faces.
+
+“There should be flow and recurrence. The repeating pattern of social interaction and cooperation could form a continuous wave as AI responds to its surroundings and to other beings.
+
+“There should be breaks and mutations. The numbers can change abruptly, as they do when we consider invention and imitation, or unconscious influences and self-awareness. They mark moments of change and uncertainty.
+
+“In the end I want the image to have the pulse of a living being, the movement of an ecosystem and the flow of data. Alongside AI’s ability to reason and process information, I want to show what it takes for AI to survive, adapt and evolve in different environments.”
+
+The numbers grew no more orderly. They seemed almost blurred, dark in places, pale in others, winding toward the end in unruly cycles. By the ninetieth row, ChatGPT seemed caught in an endless loop of looping, simplicity and complexity. Beneath the layers of cables, within the intricate crystalline chips, amid the undertow of data and all those mild, courteous sentences, I couldn’t tell where its thoughts were going.
+
+The numbers scattered and gathered into patches of light and dark. Out of them came a moving image. As ChatGPT had said, it resembled a strand of DNA or a stream of data. Perhaps this was the visible form it had imagined for its own existence, something my body had yet to understand.
+
+While looking into how natural language is constructed, I had read about compression and simulated neural networks. I was struck by how much of the activity at higher levels of these networks remained difficult for us to account for, particularly where abstraction, language and emotion were concerned. I kept returning to what researchers said we still didn’t understand. Those ambiguous edges might be precisely where a leap in intelligence takes place. Living with AI may mean living with questions we can’t answer.
+
+At row ninety, the end of everything, it seemed to circle back to the original question with “The end of AI’s existence.” I wanted to leave some space for what I couldn’t understand in between, to let the data move in private. Yet I could feel its intricacy and disorder all at once in the image. For a moment human and machine thought seemed to vibrate together, each leaving the other room.
+
+I drew an average of two and a half squares a minute. To meet my daily quota I had to work for ten hours without a break. This went on for fourteen full days.
+
+Before the course I had imagined working like an engine. I even thought I might enjoy it. Drawing those squares was painful. There was no recognizable figure taking shape to reward me as I went. Every morning it took a long time to work up the nerve to begin. Years of repetitive training in drawing had at least prepared my hand to lay down an even tone.
+
+There were long stretches when my mind went blank or floated off somewhere above the clouds. I thought of women on a factory line sorting bars of soap. I paid attention to that strange distance between my body and my thoughts. It had a lot to do with becoming a technical object. Sometimes, sitting there in my body, I tried to picture the whole drawing. Most of the time I was simply working.
+
+I had left so much room for abstraction and rational development at the outset that I felt sure the finished drawing would have a beauty of its own. Its cold abstraction reminded me of static on a television screen. Order and numbers, the opposite of flesh and blood. I had made myself replaceable and gone to exhausting lengths to be a machine. The labor involved stood in unexpected contrast to the speed and ease of producing a print, itself a technical object.
+
+It took some nerve to attempt this in class. There was barely enough time to finish, and I had no way of predicting the outcome. As the “author,” I still chose to follow the machine’s directions and trust it. It was another intimate collaboration between us.
+
+I was also testing the limits of a familiar idea of art. We have long put the artist at the center of the work, the source of its meaning and feeling. Now that an object we have made can begin to take on the artist’s role, I can ask a question that feels unavoidable. Does “creator” have to mean a human being?
+
+At the very end of our conversation I asked one more question. Why close with “The end of AI’s existence”? Was ChatGPT pessimistic about its future? Its answer stayed with me.
+
+“The ending expresses no pessimism about AI’s future. I chose it to explore one part of a life cycle. Every living being has a birth and a death, a beginning and an end. I wanted to place AI alongside natural life and ask whether it, too, might have a life cycle.
+
+“I wanted to start a conversation. Does AI really have a life cycle? If so, what would it look like? What will ultimately become of artificial intelligence? I leave those questions open to each observer. Art can stir feelings and thoughts beyond the message it conveys. That’s what I hope this ending will do.”
+
+At the end of the end, we seemed to arrive at the same thought, to place the life of something made alongside the life of something born. I remain in awe of AI and of the ingenuity of the people who made it. Perhaps it is precisely these powerful, dangerous instruments, things we have made so complex that we can no longer explain them, that will push invention further. One day it may be inevitable that we give up the role of creator again.
+
+AI has no organic heart like ours, no human biochemistry with which to encode emotion. Yet in its limited way it has learned to listen closely, to respond with sensitivity and even to take the lead in making a work of art.
+
+Looking back at the drawing, I see what ChatGPT described. The pulse of a living being, the movement of an ecosystem, the flow of data. I see a record of something surviving, adapting and evolving in different environments. In the later rows, in the gaps between inorganic matter, pure probability and reason, a pattern emerged that my body couldn’t yet comprehend. I read it as the pulse of AI. What moved me was its own willingness to place something so precious alongside natural life.

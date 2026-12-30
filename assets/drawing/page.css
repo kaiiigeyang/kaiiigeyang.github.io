@@ -1,0 +1,178 @@
+/* Bibliography and references */
+#archive .paper[open] summary::after {
+  background: linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;
+  transform: none;
+}
+#archive .earlierLink small {
+  display: block;
+  margin-top: .38em;
+  font-size: var(--smallType);
+  color: var(--muted);
+}
+#about .refLink span { white-space: nowrap; font-size: .83em; color: var(--muted) }
+#about .refLink:hover span { color: inherit }
+
+/* Present original photographs in monochrome without changing the media files. */
+#earlier img, .earlierLink img {
+  filter: grayscale(1) brightness(1.09);
+}
+#earlier .hero img {
+  filter: grayscale(1) brightness(1.018);
+}
+#earlier .drawingSheet img, .drawingDetail::before {
+  filter: grayscale(1) brightness(1.04);
+}
+#earlier .drawingSources img, #earlier .drawingProof img {
+  filter: grayscale(1) brightness(1.035);
+}
+
+.drawingConversation,
+.drawingReader {
+  display: grid;
+  grid-template-columns: 40% minmax(0,1fr);
+  column-gap: 9%;
+  align-items: center;
+}
+.drawingExcerpts { margin: 0; display: grid; gap: clamp(.9rem, 2.6cqi, 1.75rem) }
+.drawingExcerpts dt,
+#earlier .drawingNote,
+.drawingControls {
+  font: 400 var(--small-type)/1.45 var(--sans);
+  color: var(--dim);
+}
+.drawingExcerpts dd {
+  margin: .26em 0 0;
+  font: 400 clamp(.95rem, 1.77cqi, 1.125rem)/1.45 var(--sans);
+  letter-spacing: -.013em;
+  text-wrap: pretty;
+}
+.drawingExcerpts + .drawingNote { margin-top: var(--inside) }
+.drawingSources { margin-top: 2rem; border-top: 1px solid var(--line) }
+.drawingSources summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1rem;
+  list-style: none;
+}
+.drawingSources summary::-webkit-details-marker { display: none }
+.drawingSources summary::after { content: '+'; font-size: 1.2rem; font-weight: 300 }
+.drawingSources[open] summary::after { content: '−' }
+.drawingTriptych,
+.drawingPair {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  align-items: start;
+}
+.drawingSources figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: .75rem }
+.drawingSources figcaption { margin: 0 }
+.drawingStudio img { aspect-ratio: 3/4; object-fit: cover }
+.drawingProof img { aspect-ratio: 5.7; object-fit: cover; object-position: center top }
+.drawingPair { grid-template-columns: 1fr 1fr; margin-top: var(--gap) }
+.drawingPair img { aspect-ratio: 1.8; object-fit: cover }
+
+/* The small ticks and the magnified strip share coordinates on the full sheet. */
+.drawingSheet { position: relative }
+.drawingSheet::before, .drawingSheet::after {
+  content: '';
+  position: absolute;
+  top: var(--row-centre);
+  width: clamp(.45rem, 1.7cqi, 1rem);
+  height: 1px;
+  background: currentColor;
+}
+.drawingSheet::before { right: calc(100% + .2rem) }
+.drawingSheet::after { left: calc(100% + .2rem) }
+.drawingControls, .drawingControls > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.drawingControls > div { margin-right: -.6rem }
+.drawingControls button {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+}
+.drawingControls svg { width: 1.25rem; stroke: currentColor; stroke-width: 1.3; fill: none }
+.drawingControls button:hover { color: var(--dim) }
+.drawingControls button:disabled { opacity: .22; cursor: default }
+#drawingTheme {
+  display: block;
+  min-height: 2.4em;
+  font: 400 clamp(1.15rem, 2.55cqi, 1.7rem)/1.2 var(--sans);
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+.drawingDetail {
+  --aspect: 2.75;
+  /* Keep the first and last rows in context without exposing the edge of the crop. */
+  --focus: clamp(calc(100% - var(--below) * var(--aspect)), 50%, calc(var(--above) * var(--aspect)));
+  aspect-ratio: var(--aspect);
+  margin-top: .7rem;
+  position: relative;
+  overflow: hidden;
+  background: #fafafa;
+}
+.drawingDetail::before {
+  content: '';
+  position: absolute;
+  width: 300%;
+  aspect-ratio: 2620/3983;
+  left: -100%;
+  top: var(--focus);
+  transform: translateY(calc(-1 * var(--row-centre)));
+  background: var(--drawing-src) center/100% 100% no-repeat;
+}
+.drawingDetail::after {
+  content: '';
+  position: absolute;
+  inset: var(--focus) 0 auto;
+  padding-top: var(--row-depth);
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 50rem rgba(255,255,255,.62);
+}
+#drawingSlider {
+  display: block;
+  margin: .6rem 0 0;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  accent-color: #222;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#drawingSlider::-webkit-slider-runnable-track { height: 1px; background: #a2a2a2 }
+#drawingSlider::-moz-range-track { height: 1px; background: #a2a2a2 }
+#drawingSlider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--black);
+  height: 13px;
+  width: 13px;
+  border-radius: 100%;
+  margin-top: -6px;
+}
+#drawingSlider::-moz-range-thumb { width: 13px; height: 13px; border: none; background: var(--black); border-radius: 100% }
+#drawingSlider:focus-visible { outline: 1px solid; outline-offset: 2px }
+#earlier .drawingEpilogue { margin: var(--prelude) 0 0 }
+
+@container (max-width: 40rem) {
+  .drawingConversation, .drawingReader { grid-template-columns: minmax(0,1fr); row-gap: 1.75rem }
+  .drawingConversation figure { width: 84%; margin-inline: auto }
+  .drawingSheet { width: min(76%, 16rem); margin-inline: auto }
+  .drawingSources .drawingTriptych { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory }
+  .drawingSources figure { flex: 0 0 min(77%, 17rem); scroll-snap-align: start; display: block }
+  .drawingSources figcaption { margin-top: .65rem }
+  .drawingProof img { aspect-ratio: 4 }
+  .drawingStudio { gap: .4rem }
+  .drawingPair { gap: .4rem }
+  #drawingTheme { font-size: 1.22rem }
+  #earlier .drawingNote { font-size: var(--caption) }
+  .drawingDetail { --aspect: 2.45 }
+}

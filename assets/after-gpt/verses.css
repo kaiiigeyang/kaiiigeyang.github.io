@@ -1,0 +1,26 @@
+#after-gpt .agDayLine {min-height: 1.92rem; align-items: center}
+#after-gpt .agDays .agWave {margin-top: .72rem}
+#after-gpt .agVerse {
+  margin: 1.1rem 0 0;
+  color: #434545;
+  font: italic 1rem/1.48 var(--serif);
+  letter-spacing: -.012em;
+}
+#after-gpt .agVerse .agByline {
+  display: block;
+  margin: 0 0 .38rem;
+  font: 400 var(--caption)/1.4 var(--sans);
+  color: var(--dim);
+  letter-spacing: .01em;
+}
+#after-gpt .agVerse .agLine {display: block; padding-left: .95em; text-indent: -.95em}
+#after-gpt .agDays {row-gap: clamp(2.4rem, 5cqi, 4.25rem)}
+#after-gpt .agFinalText {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap)}
+#after-gpt .agFinalText p {max-width: 37ch; padding-right: 1rem}
+#after-gpt .agFinalText .agVerse {margin: 0}
+@container(max-width: 41rem) {
+  #after-gpt .agDays, #after-gpt .agFinalText {grid-template-columns: 1fr}
+  #after-gpt .agFinalText {gap: 1.5rem}
+  #after-gpt .agFinalText p {max-width: none; padding: 0}
+  #after-gpt .agVerse {font-size: .95rem}
+}

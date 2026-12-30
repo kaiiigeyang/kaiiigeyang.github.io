@@ -1,0 +1,44 @@
+#after-gpt .agMoments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(3px, .32cqi, 6px);
+  margin-top: .6rem;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#after-gpt .agMoments [data-shot] {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f4f5f6 center / cover no-repeat;
+}
+#after-gpt .agMoments video, #after-gpt .agMoments .agFramesAlt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+#after-gpt .agMoments .agFramesAlt {
+  background-size: 800% 800%;
+  background-repeat: no-repeat;
+}
+#after-gpt .agMoments .playing video,
+#after-gpt .agMoments .usingFrames .agFramesAlt {opacity: 1}
+#after-gpt .agMoments :is(.playing,.usingFrames)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+@container (max-width: 46rem) {
+  #after-gpt .agMoments {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}

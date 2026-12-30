@@ -1,0 +1,162 @@
+/* Monochrome controls. Photographs and the data they document retain their colors. */
+:root { accent-color: #181818; --blue: #151515; --leaf-space: clamp(2.6rem, 6.4vw, 6rem) }
+::selection { color: #fff; background: #252525 }
+:where(a,button,input,select,summary,[role=button]) {
+  -webkit-tap-highlight-color: rgb(0 0 0 / .09);
+  text-decoration-color: currentColor;
+}
+:where(a,button,input,select,summary,[tabindex]):focus-visible {outline:1.5px solid currentColor;outline-offset:4px}
+article :is(a,button,summary,input) {accent-color:#151515}
+article :is(a,button,summary):focus-visible {outline-color:currentColor}
+article [id], #earlier .overview {scroll-margin-top:calc(var(--mastHeight, 7rem) + 1.75rem)}
+article :is(.sourceScan,.textFile,.fqLinks a,.agText):is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.22em}
+#growprint .gallery {grid-template-columns:repeat(6,minmax(0,1fr))}
+#growprint .gallery span {white-space:normal}
+#growprint .gallery button {align-content:end}
+#shrink-shoes .ssSingle {margin-top:clamp(1.8rem,3.2vw,3.25rem)}
+#shrink-shoes .ssSingle img {width:min(88%,94vh);margin-inline:auto}
+#shrink-shoes .ssSingle figcaption {text-align:center}
+#shrink-shoes .ssLooks {margin-top:2.4rem}
+#shrink-shoes .ssLookNav {margin-top:1.75rem}
+#shrink-shoes #ss-show {scroll-margin-top:calc(var(--mastHeight) + 1.75rem)}
+
+/* Natural Language Processing */
+#earlier .essayChapter > *+* {margin-top:var(--leaf-space)}
+#earlier :is(.essay,.exchange), .interviewGrid,.mappingStudy,.visualPlates {
+  display:grid;
+  grid-template-columns:var(--columns);
+  align-items:start;
+  gap:var(--gap);
+}
+#earlier :is(.essay,.exchange) > *, .mappingStudy > *, .visualPlates > * {min-width:0}
+#earlier .essay h2, #frequencies .interviewGrid h2 {
+  font: 400 clamp(1.05rem,2cqi,1.22rem)/1.28 var(--sans);
+  letter-spacing:-.022em;
+  margin:0;
+  max-width:21ch;
+  text-wrap:balance;
+}
+#earlier .prose p, #frequencies .interviewGrid p {
+  font:400 clamp(.94rem,1.65cqi,1.02rem)/1.68 var(--sans);
+  color:#484848;letter-spacing:-.005em;text-wrap:pretty;max-width:69ch
+}
+#earlier .prose p + p, #frequencies .interviewGrid p + p {margin-top:1.12em}
+#earlier .prose p.voice {color:#222; font:400 clamp(1.075rem,1.95cqi,1.26rem)/1.55 var(--serif);letter-spacing:0;max-width:60ch}
+#earlier .prose p:not(.voice) + .voice {margin-top:1.75em}
+#earlier .references {width:74%;margin-top:2.1rem}
+#earlier .references figure+figure {margin-top:1.6rem}
+#earlier .references figcaption {margin-top:.55em}
+#earlier .exchange {border-block:1px solid var(--line);padding-block:clamp(1.4rem,3.6vw,3.25rem)}
+#earlier .exchange h3 {font:400 var(--body)/1.4 var(--sans);margin:0 0 .45rem}
+#earlier .sourceScan {font:400 var(--small-type)/1.5 var(--sans);color:#666}
+#earlier .exchange .drawingExcerpts {gap:1.65rem}
+#earlier .exchange dd {font:400 var(--body)/1.62 var(--sans);color:#343434}
+#earlier .sequences {display:grid;gap:1.45rem}
+#earlier .sequences figcaption {margin:0;color:#303030;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+#earlier .sequences figcaption span {color:var(--dim)}
+#earlier .sequences > div {display:grid;grid-template-columns:2.5rem 1fr;align-items:start}
+#earlier .sequences > div > span {font-size:var(--small-type);font-variant-numeric:tabular-nums;color:var(--dim)}
+#earlier samp {font:400 clamp(.73rem,1.34cqi,.86rem)/1.8 'SFMono-Regular',Consolas,monospace;overflow-wrap:anywhere;color:#363636}
+#earlier .sequences samp {display:grid;grid-template-columns:repeat(60,minmax(0,1fr));row-gap:.7rem;text-align:center;color:#535353;font:400 .68rem/1.2 var(--sans);font-variant-numeric:tabular-nums}
+#earlier .sequences samp span::before {content:"";display:block;width:100%;aspect-ratio:1;background:rgb(var(--tone) var(--tone) var(--tone));margin-bottom:.33rem;box-shadow:inset 0 0 0 .4px rgb(0 0 0 / .1)}
+@container (max-width:49rem) { #earlier .sequences samp {grid-template-columns:repeat(30,minmax(0,1fr))} }
+@container (max-width:27rem) { #earlier .sequences samp {grid-template-columns:repeat(15,minmax(0,1fr))} }
+#earlier .graphiteBand>div {overflow:hidden}
+#earlier .graphiteBand img {width:100%;max-width:none;height:auto}
+#earlier .drawingDetail {margin-top:1.25rem}
+#earlier .drawingExcerpts, #earlier .drawingReader {min-width:0}
+
+/* Signals, model and projected variations */
+#frequencies .mappingStudy {margin-top:clamp(2.5rem,5cqi,4rem)}
+#frequencies :is(.mappingStudy,.visualPlates) h3 {
+  font: 500 var(--body)/1.35 var(--sans);letter-spacing:-.012em;margin:0 0 1rem;
+}
+#frequencies .mappingStudy p {font-size:.905rem;line-height:1.55;max-width:29ch}
+#frequencies .mappingStudy .fqMap {display:block;margin:1.8rem 10% 0 0}
+#frequencies .fqMap div {display:flex;justify-content:space-between;gap:.55rem;border-top:1px solid var(--line);padding:.77rem 0;align-items:baseline}
+#frequencies .fqMap :is(dt,dd) {font:400 .817rem/1.42 var(--sans)}
+#frequencies .fqMap dd {color:#141414}
+#frequencies .mappingStudy img {filter:grayscale(1)}
+#frequencies .diffusionLead {margin:var(--leaf-space) 0 0}
+#frequencies .visualPlates {margin-top:var(--leaf-space);align-items:center}
+#frequencies .visualPlates .fqGallery .fqClip {aspect-ratio:1.09;min-height:0}
+#frequencies .visualPlates img {width:100%}
+#frequencies .fqMixer {margin-top:var(--leaf-space);align-items:start;gap:var(--gap);grid-template-columns:var(--columns)}
+#frequencies .fqAdjust {margin-right:10%}
+#frequencies .fqKnobs>div {font-size:.81rem}
+#frequencies .fqPatterns button {font-size:.72rem}
+#frequencies .fqReadout {
+  display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:var(--gap);align-items:center;
+  color:#171717;background:white
+}
+#frequencies .fqReadout .fqFrame {width:100%;aspect-ratio:1.59;object-fit:cover;height:auto;background:#f6f6f6}
+#frequencies .fqReadout .intervalLegend {padding:0 0 0 4cqi}
+#frequencies .frameIndex {display:block;color:#6a6a6a;font:400 var(--small-type)/1.3 var(--sans);font-variant-numeric:tabular-nums;margin-bottom:.9rem}
+#frequencies .fqReadout output {display:block;font:300 clamp(1.24rem,2.7cqi,1.7rem)/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#frequencies .fqReadout .fqDescription {color:#555;max-width:26ch;font-size:.9rem;line-height:1.55;min-height:4.65em;margin:1rem 0}
+#frequencies .fqButtons {gap:.35rem;margin-left:-.5rem}
+#frequencies .fqButtons button {color:#222;background:none;border:0;border-radius:0;font:300 1.55rem/1 var(--sans)}
+#frequencies .fqButtons button:hover {color:#777}
+#frequencies .fqFrames {margin-block:clamp(1.75rem,3.5cqi,3.25rem) 1.1rem}
+#frequencies .fqFrames button[aria-pressed=true] {outline-width:1px;outline-offset:3px}
+#frequencies .fqChart img {filter:grayscale(1)}
+#frequencies .guestStrip {margin-top:var(--gap)}
+#frequencies .interviews {margin-top:var(--prelude)}
+#frequencies .interviews blockquote {
+  max-width:none;margin:clamp(2rem,4vw,3.8rem) 0 0;padding:clamp(1.65rem,3.7vw,3rem) 0;
+  border-block:1px solid var(--line);text-align:left;font:400 clamp(1.32rem,2.7cqi,1.86rem)/1.32 var(--serif);
+  display:grid;grid-template-columns:var(--columns);gap:var(--gap);
+}
+#frequencies .interviews cite {grid-area:1/1/2/2;margin:.32rem 0 0;font:400 var(--small-type)/1.55 var(--sans)}
+#frequencies .interviews .interviewMap {margin-top:clamp(2rem,4vw,3.75rem)}
+#frequencies .interviews .widePlate {margin-top:var(--prelude)}
+#frequencies img.visitor {aspect-ratio:2.04;object-fit:cover;object-position:39% 50%;width:100%;height:auto}
+#frequencies .fqLinks {font-size:var(--small-type);line-height:1.75}
+#frequencies .fqLinks a {display:inline-block;margin-top:.6em}
+
+/* The feature posters have no competing player chrome. */
+article .filmSection .widePlate {margin-block:0}
+article .screenFilm {width:100%;display:block;position:relative;cursor:pointer}
+article .screenFilm img {width:100%;aspect-ratio:16/9;object-fit:cover;cursor:inherit}
+article .screenFilm svg {
+  position:absolute;width:clamp(2rem,3.3vw,4.3rem);height:auto;left:50%;top:50%;
+  transform:translate(-50%,-50%);color:#fff;filter:drop-shadow(0 1px 3px #0007);
+}
+#printio .screenFilm svg {color:#222;filter:drop-shadow(0 0 2px #fff9)}
+#frequencies .screenFilm svg {stroke-width:2.2;filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 5px #000)}
+#frequencies .screenFilm:not(:hover,:focus-visible) svg {fill:rgb(0 0 0 / .3)}
+.screenFilm:hover svg,.screenFilm:focus-visible svg {fill:currentColor}
+article .filmSection figcaption {display:flex;justify-content:space-between;font-size:var(--small-type);font-variant-numeric:tabular-nums}
+#after-gpt .agReel {margin-top:var(--leaf-space)}
+#after-gpt .agDayLine button:before {content:'';display:inline-block;width:.59em;height:.76em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-right:.55em}
+#after-gpt .agDayLine button {color:#282828;text-decoration:none}
+#after-gpt .momentPlay {position:absolute;inset:0;z-index:1;width:100%;height:100%}
+#after-gpt .momentPlay:focus-visible {outline:2px solid white;outline-offset:-4px}
+#after-gpt .agMoments :is(.playing,.usingFrames)::after {z-index:2;background:white}
+#after-gpt .agMoments {gap:clamp(.4rem,.85vw,1rem)}
+@media(max-width:52rem){
+  #growprint .gallery {grid-template-columns:repeat(3,1fr);row-gap:1.5rem}
+  #shrink-shoes .ssLooks {margin-top:1.15rem}
+}
+@container (max-width:44rem){
+  #earlier :is(.essay,.exchange),.mappingStudy,.visualPlates,.interviewGrid,#frequencies .fqMixer,
+  #frequencies .fqReadout, #frequencies .interviews blockquote {grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  #earlier .references {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:end}
+  #earlier .references figure+figure {margin-top:0}
+  #earlier .essay h2, #frequencies .interviewGrid h2 {max-width:36ch}
+  #earlier .sequences > div {grid-template-columns:2rem 1fr}
+  #frequencies .mappingStudy p {max-width:none}
+  #frequencies .mappingStudy .fqMap,#frequencies .fqAdjust {margin-right:0}
+  #frequencies .visualPlates .fqGallery {order:2}
+  #frequencies .visualPlates .fqGallery .fqClip {aspect-ratio:1.42}
+  #frequencies .fqReadout .intervalLegend {padding:0;display:grid;grid-template-columns:1fr auto;gap:.5rem 1em;align-items:center}
+  #frequencies .frameIndex {margin:0}
+  #frequencies .intervalLegend .fqDescription {grid-column:1/-1;max-width:none;min-height:3.1em;margin:0}
+  #frequencies .fqButtons {grid-column:2;grid-row:1/3;margin:0}
+  #frequencies .fqFrames {margin:1.25rem 0;grid-template-columns:repeat(3,1fr);gap:.75rem}
+  #frequencies .interviews blockquote {gap:.75rem}
+  #frequencies .interviews cite {grid-area:2/1}
+  #frequencies img.visitor {aspect-ratio:1.13;object-position:40% center}
+  article .screenFilm img {aspect-ratio:1.54}
+  #shrink-shoes .ssSingle img {width:100%}
+}

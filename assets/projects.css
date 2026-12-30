@@ -1,0 +1,246 @@
+/* Chapters use the original text measure. Only selected plates extend beyond it. */
+article:is(.project, #earlier) {
+  --chapter: clamp(6.75rem, 12.5vw, 14rem);
+  --prelude: clamp(4.75rem, 7.5vw, 9rem);
+  --plate-size: max(100%, 80vw);
+  --plate-offset: min(0px, 50% - 40vw);
+}
+.project .spread > section,
+.project > section:not(.overview) { margin-top: var(--chapter) }
+
+article .widePlate,
+.project > .projectMast,
+#earlier > .projectMast {
+  width: var(--plate-size);
+  max-width: none;
+  margin-inline: var(--plate-offset);
+}
+#shrink-shoes .overview .ssWide.widePlate img { max-width: none }
+#frequencies > .projectMast { width: 100%; margin-inline: 0 }
+.project > .hero { margin-top: 0 }
+
+/* Title and subtitle sit on the edges of the opening photograph or film. */
+.projectMast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.96fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3vw, 3.75rem);
+}
+.projectNumber {
+  display: block;
+  margin-bottom: .85rem;
+  color: var(--dim);
+  font: 400 .8125rem/1.3 var(--sans);
+}
+article .projectMast h1 {
+  margin: 0 0 -.06em -.04em;
+  font: 300 clamp(2rem, 3.15vw, 3.65rem)/1.08 var(--sans);
+  letter-spacing: -.045em;
+  color: #171818;
+}
+article .projectMast h1 i { font: inherit }
+.projectMast > p {
+  margin: 0;
+  font: 400 clamp(.9375rem, 1.12vw, 1.25rem)/1.34 var(--sans);
+  color: var(--copy);
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+#shrink-shoes .ssTitle { display: block }
+#shrink-shoes .projectMast { margin-bottom: 1.5rem }
+#frequencies .projectMast h1 { font-size: clamp(2rem, 2.97vw, 3.25rem) }
+
+/* The credits column lines up with the chapter headings below. */
+article.project > .overview { margin-top: var(--prelude) }
+.projectOpening {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--gap);
+  align-items: start;
+}
+.projectSynopsis { min-width: 0 }
+.projectOpening .projectSynopsis { grid-column: 2; grid-row: 1 }
+.projectSynopsis h2 {
+  margin: 0 0 1.15rem;
+  font: 400 clamp(1.25rem, 1.6vw, 1.625rem)/1.2 var(--sans);
+  letter-spacing: -.03em;
+}
+.projectSynopsis p {
+  font: 400 clamp(1rem, 1.15vw, 1.125rem)/1.58 var(--sans);
+  color: #484a4a;
+  letter-spacing: -.008em;
+  text-wrap: pretty;
+}
+article .projectSynopsis p + p { margin-top: 1em }
+.projectOpening > .projectInfo {
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+  border: 0;
+  margin: 0;
+  padding: .14rem 15% 0 0;
+  font: 400 clamp(.8125rem, .95vw, .9375rem)/1.42 var(--sans);
+}
+.projectOpening > .projectInfo div { display: block }
+.projectOpening > .projectInfo dt {
+  margin-bottom: .23rem;
+  color: var(--dim);
+  font-weight: 400;
+}
+.projectOpening > .projectInfo dd { color: var(--black) }
+:is(#epriderra, #printio, #frequencies) .overview .projectRecord {
+  grid-column: 1/-1;
+  margin-top: clamp(2.25rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  color: var(--black);
+}
+:is(#epriderra, #printio, #frequencies) .overview .projectRecord summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .95rem 0;
+  font-size: var(--small-type);
+}
+.projectRecord summary::-webkit-details-marker { display: none }
+.projectRecord summary::after { content: '+'; font: 300 1.25rem/1 var(--sans) }
+.projectRecord[open] summary::after { content: '−' }
+.projectRecord[open] .projectInfo { margin: 0; padding: .85rem 0; border: 0 }
+.project .overview > figure.widePlate,
+#shrink-shoes .overview > figure.widePlate { margin-top: var(--prelude) }
+
+
+@media (max-width: 60rem) {
+  .projectMast { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) }
+  .projectMast > p { font-size: .9rem }
+}
+@media (max-width: 46rem) {
+  article:is(.project, #earlier) { --chapter: 6rem; --prelude: 3.5rem }
+  .projectMast { grid-template-columns: 1fr; gap: .85rem }
+  article .projectMast h1,
+  #frequencies .projectMast h1 { font-size: clamp(1.7rem, 6.7vw, 2.1rem) }
+  .projectNumber { margin-bottom: .7rem }
+  .projectMast > p { max-width: 42ch }
+  .projectOpening { grid-template-columns: minmax(0, 1fr) }
+  .projectOpening .projectSynopsis { grid-column: 1; grid-row: auto }
+  .projectOpening > .projectInfo {
+    grid-row: auto;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1.2rem var(--gap);
+    margin-top: 2.2rem;
+    border-top: 1px solid var(--line);
+    padding: 1.2rem 0 0;
+  }
+  .projectSynopsis h2 { margin-bottom: .9rem }
+  .projectSynopsis p { font-size: var(--body) }
+}
+
+/* Short publication projects keep the same opening grid as the longer works. */
+.paperProject { --opening: clamp(2rem,4vw,5rem) }
+.paperProject .projectOpening { margin-top: clamp(1.75rem,3.5vw,4rem) }
+.paperProject .paperCredit {
+  font: 400 clamp(.875rem,1vw,1rem)/1.45 var(--sans);
+  color: var(--dim);
+  padding-right: 10%;
+  text-wrap: pretty;
+}
+.paperCredit strong { font-weight: 500; color: var(--black) }
+.paperCredit a {
+  display: inline-block;
+  margin-top: .5em;
+  padding: .4em 0;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.paperCredit a:hover { color: var(--dim) }
+.project.paperProject footer { margin-top: clamp(3rem,6vw,6rem) }
+@media (max-width: 46rem) {
+  .paperProject .paperCredit { margin-top: 1.6rem; padding-right: 0 }
+}
+
+.project > .overview + .filmSection{margin-top:clamp(1.6rem,4vw,4rem)}
+#printio .projectSynopsis .pioCollaboration {font-weight:400;line-height:1.5;margin-top:1.1em}
+.pioCollaboration a {font-weight:400;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+
+#frequencies .labStudy{width:min(100%,1040px);margin-inline:auto}
+#labStudy{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#frequencies .fqSteps .fqClip.isRunning {box-shadow:0 2px 0 #222}
+#shrink-shoes .ssShoe>img{height:auto}
+.shoePoint {position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;background:white;border-radius:50%;box-shadow:0 0 0 2px #151515,0 0 0 4px #fff9,0 1px 9px #0008}
+@media(prefers-reduced-motion:no-preference){.shoePoint{transition:left .28s,top .28s}}
+#shrink-shoes .ssLooks{row-gap:0;grid-template-rows:repeat(6,auto)}
+#shrink-shoes .ssLook{display:grid;grid-row:1/7;grid-template-rows:subgrid}
+#shrink-shoes .ssLook>*{min-width:0}
+#shrink-shoes .ssLook img{width:100%;height:auto;display:block;align-self:end}
+#shrink-shoes .ssLook img+img{margin-top:clamp(1rem,1.6vw,2rem)}
+#shrink-shoes .ssLook dl{margin:1.65em 0 2em}
+#shrink-shoes .ssLook dl>div{column-gap:.7em}
+#shrink-shoes .ssLook p{margin-top:1.5em}
+#shrink-shoes .ssLook img:last-of-type{margin-block:auto}
+#shrink-shoes .ssLooks + .ssWide{margin-top:clamp(3rem,6vw,6rem)}
+#shrink-shoes [aria-labelledby="ss-show"] .ssWide picture img {height:auto}
+@media(min-width:1081px){
+ #shrink-shoes .ssLooks{column-gap:clamp(1rem,1.8vw,2.45rem)}
+ #shrink-shoes .ssLook dl{font-size:clamp(.72rem,.81vw,.94rem)}
+}
+@media(max-width:515px){
+ #shrink-shoes .ssLook{grid-row:1/6}
+ #shrink-shoes .ssLooks{grid-template-rows:repeat(5,auto)}
+}
+
+#growprint .plantGallery{margin-top:var(--prelude)}
+.plantGallery .reelTrack figure{height:min(54vw,78vh)}
+.plantGallery .reelThumbs button{flex-basis:max(10%,4rem)}
+@media(max-width:650px){.plantGallery .reelTrack figure{height:min(90vw,64vh)}}
+
+#earlier .originalChats{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem}
+#earlier .originalChats img{width:100%;height:auto;filter:none}
+
+#optilens :is(.opticDemos,.opticBoards){margin-top:var(--prelude)}
+.opticDemos{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.opticDemos img,.opticBoards img {width:100%;height:auto}
+.opticBoards h2{font-size:var(--subhead);margin-bottom:1rem}
+.opticBoards figure+figure{margin-top:clamp(1.5rem,3vw,3.5rem)}
+@media(max-width:700px){.opticDemos{grid-template-columns:1fr;gap:1.8rem}}
+
+#earlier:not([data-language="zh"]) .zhText,#earlier[data-language="zh"] .enText {display:none}
+#earlier .drawingLang{display:flex;gap:1.1rem;margin-bottom:1.6rem;color:var(--dim);font-size:var(--small-type)}
+#earlier .drawingLang button {line-height:1.75;cursor:pointer;padding:0;border-bottom:1px solid transparent}
+#earlier .drawingLang button[aria-pressed="true"] {color:var(--black);border-color:currentColor}
+#earlier .zhText p{line-height:1.92;letter-spacing:.01em;text-wrap:pretty}
+#earlier .zhText {letter-spacing:0}
+#earlier .drawingLang button:hover{color:var(--black)}
+#earlier #drawingTheme{margin:.9rem 0 .4rem}
+
+/* Robotic printing on flat and curved surfaces */
+#epriderra .printStudies {
+  --film-gap: clamp(6px, .85vw, 14px);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--film-gap);
+  margin-block: clamp(2rem, 4vw, 4rem);
+}
+#epriderra .printStudies figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+#epriderra .printStudies :is(.flatRun,.curveRun) {
+  display: grid;
+  gap: var(--film-gap);
+}
+#epriderra .flatRun {
+  flex: 1;
+  grid-template-columns: 3fr 4fr;
+}
+#epriderra .curveRun .fqClip { aspect-ratio: 16/9 }
+#epriderra .printStudies .fqClip { background: #eef0f1 }
+@media (max-width: 700px) {
+  #epriderra .printStudies { grid-template-columns: 1fr; row-gap: 1.6rem }
+  #epriderra .flatRun { flex: none }
+  #epriderra .flatRun .fqClip:first-child { aspect-ratio: 544/960 }
+}
